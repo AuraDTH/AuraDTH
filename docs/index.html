@@ -1,0 +1,1093 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AuraDTH - Free Live Tv Channels</title>
+    <meta
+      name="description"
+      content="Watch free live TV channels online on AuraDTH across Indian languages including Odia, Gujarati, Hindi, Marathi, Bengali, Tamil, Telugu, Malayalam, Kannada, Punjabi, and Assamese plus global IPTV streams."
+    />
+    <meta
+      name="keywords"
+      content="AuraDTH, Free Live TV Channels, Odia Live TV, Tarang TV Live, Odisha TV, Kalinga TV, Gujarati Live TV, Hindi TV, Marathi, Bengali, Tamil, Telugu, Malayalam, Kannada, Punjabi, Assamese, AirtelDTH, TataPlay, Dish TV, d2h, Indian IPTV Channels, IPTV-org"
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://auradth.github.io/" />
+    <link rel="alternate" href="https://auradth.cv/" title="AuraDTH Live TV Player" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./pwa-512x512.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AuraDTH" />
+    <meta property="og:url" content="https://auradth.github.io/" />
+    <meta property="og:title" content="AuraDTH - Free Live Tv Channels" />
+    <meta
+      property="og:description"
+      content="Explore free live TV channels on AuraDTH across Odia, Gujarati, Hindi, Marathi, Bengali, Tamil, Telugu, Malayalam, Kannada, Punjabi, Assamese, and global IPTV streams."
+    />
+    <meta property="og:image" content="https://auradth.github.io/pwa-512x512.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AuraDTH - Free Live Tv Channels" />
+    <meta
+      name="twitter:description"
+      content="Free live Indian and global TV channels directory across Odia, Gujarati, Hindi, Marathi, Bengali, Tamil, Telugu, Malayalam, Kannada, and more on AuraDTH."
+    />
+    <meta name="twitter:image" content="https://auradth.github.io/pwa-512x512.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Oriya:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #0b0d12;
+        --surface: #131720;
+        --surface-elevated: #171c28;
+        --border: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --accent-strong: #0ea5e9;
+        --emerald: #34d399;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: #0b0d12;
+        color-scheme: dark;
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: 'Google Sans', 'Noto Sans Oriya', system-ui, -apple-system, sans-serif;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .mono {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-variant-numeric: tabular-nums;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(11, 13, 18, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .topbar-inner {
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 1.125rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .brand img {
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--muted);
+      }
+
+      .nav-links a {
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 180ms ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--text);
+      }
+
+      .cta-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 9px 18px;
+        border-radius: 8px;
+        background: var(--accent);
+        color: #090d16;
+        font-size: 0.875rem;
+        font-weight: 600;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease;
+      }
+
+      .cta-btn:hover {
+        background: #7dd3fc;
+        transform: translateY(-1px);
+      }
+
+      .secondary-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 9px 18px;
+        border-radius: 8px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-size: 0.875rem;
+        font-weight: 500;
+        white-space: nowrap;
+        transition: border-color 180ms ease, background-color 180ms ease;
+      }
+
+      .secondary-btn:hover {
+        border-color: var(--accent);
+        background: var(--surface-elevated);
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 56px 0 44px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 40px;
+        align-items: center;
+      }
+
+      .hero-title {
+        font-size: clamp(2.1rem, 4vw, 3.4rem);
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        margin: 0 0 16px;
+        text-wrap: balance;
+      }
+
+      .hero-title span {
+        color: var(--accent);
+      }
+
+      .hero-desc {
+        color: var(--muted);
+        font-size: 1rem;
+        max-width: 62ch;
+        margin: 0 0 26px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .signal-stage {
+        position: relative;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .wave-bars {
+        display: flex;
+        align-items: flex-end;
+        gap: 8px;
+        height: 68px;
+      }
+
+      .wave-bar {
+        flex: 1;
+        height: 100%;
+        border-radius: 6px;
+        background: linear-gradient(180deg, var(--accent), rgba(56, 189, 248, 0.18));
+        transform-origin: bottom;
+        animation: signalPulse 1.8s ease-in-out infinite;
+      }
+
+      .wave-bar:nth-child(2n) {
+        animation-delay: 0.25s;
+      }
+
+      .wave-bar:nth-child(3n) {
+        animation-delay: 0.55s;
+      }
+
+      .wave-bar:nth-child(5n) {
+        animation-delay: 0.8s;
+      }
+
+      @keyframes signalPulse {
+        0%,
+        100% {
+          transform: scaleY(0.32);
+          opacity: 0.55;
+        }
+        50% {
+          transform: scaleY(0.96);
+          opacity: 1;
+        }
+      }
+
+      @keyframes subtleSlide {
+        from {
+          transform: translateY(8px);
+        }
+        to {
+          transform: translateY(0);
+        }
+      }
+
+      .reveal {
+        opacity: 1;
+        animation: subtleSlide 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .wave-bar,
+        .reveal {
+          animation: none !important;
+          transform: none !important;
+        }
+      }
+
+      .kpi-strip {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 30px;
+      }
+
+      .kpi-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px 20px;
+      }
+
+      .kpi-value {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--text);
+        line-height: 1.2;
+      }
+
+      .kpi-label {
+        font-size: 0.8125rem;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+
+      .section {
+        padding: 46px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 0 0 4px;
+        letter-spacing: -0.02em;
+      }
+
+      .section-sub {
+        font-size: 0.875rem;
+        color: var(--muted);
+        margin: 0;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+        transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease;
+      }
+
+      .card:hover {
+        transform: translateY(-2px);
+        border-color: var(--accent);
+      }
+
+      .card-title {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--text);
+        margin: 0;
+      }
+
+      .card-body {
+        font-size: 0.84rem;
+        color: var(--muted);
+        margin: 0;
+      }
+
+      .card-meta {
+        font-size: 0.78rem;
+        color: var(--muted);
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .status-live {
+        color: var(--emerald);
+        font-weight: 500;
+      }
+
+      .lang-btn {
+        cursor: pointer;
+        text-align: left;
+        font-family: inherit;
+        color: inherit;
+      }
+
+      .guide-copy {
+        color: var(--muted);
+        font-size: 0.9375rem;
+        margin: 0 0 18px;
+        max-width: 78ch;
+      }
+
+      .faq-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin: 0;
+      }
+
+      .faq-item {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px;
+      }
+
+      .faq-item dt {
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 6px;
+        font-size: 0.95rem;
+      }
+
+      .faq-item dd {
+        margin: 0;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      .footer {
+        padding: 28px 0 40px;
+        font-size: 0.8125rem;
+        color: var(--muted);
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      @media (max-width: 960px) {
+        .hero-grid,
+        .grid-2,
+        .faq-list {
+          grid-template-columns: 1fr;
+        }
+        .grid-3,
+        .grid-4 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .nav-links {
+          display: none;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .kpi-strip,
+        .grid-3,
+        .grid-4 {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          padding: 38px 0 30px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="https://auradth.github.io/" class="brand">
+          <img src="./favicon.svg" alt="AuraDTH" />
+          <span>AuraDTH</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#indian-languages">Indian Languages</a>
+          <a href="#india-channels">India Channels</a>
+          <a href="#global-channels">Global Channels</a>
+          <a href="#dth-guide">DTH Guide</a>
+          <a href="https://auradth.cv/">Live Player</a>
+        </nav>
+
+        <a href="https://auradth.cv/" class="cta-btn">Watch Live TV</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="reveal">
+              <h1 class="hero-title">
+                AuraDTH — <span>Free Live TV Channels</span> Across India &amp; Worldwide
+              </h1>
+              <p class="hero-desc">
+                Watch and browse free live Indian TV channels and DTH regional bouquets in Odia,
+                Gujarati, Hindi, Marathi, Bengali, Tamil, Telugu, Malayalam, Kannada, Punjabi, and
+                Assamese alongside 190+ global countries using public IPTV-org streams. Designed with
+                an AirtelDTH and TataPlay inspired web remote interface built in Odisha.
+              </p>
+              <div class="hero-actions">
+                <a href="https://auradth.cv/" class="cta-btn">Launch Live DTH Player</a>
+                <a href="https://auradth.cv/?country=IN&amp;language=ori" class="secondary-btn">
+                  Watch Odia Live TV
+                </a>
+                <a href="https://auradth.cv/?country=IN" class="secondary-btn">
+                  Browse All Indian TV
+                </a>
+              </div>
+            </div>
+
+            <div class="signal-stage reveal" aria-label="Live broadcast signal overview">
+              <div class="wave-bars" aria-hidden="true">
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+              </div>
+              <div>
+                <div class="card-title">Live Directory Sync · IPTV-org</div>
+                <div class="card-meta" id="sync-meta">
+                  <span>Canonical Portal on GitHub Pages</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Live Streaming Player on Netlify</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-card">
+              <div class="kpi-value mono" id="stat-indian-available">780+</div>
+              <div class="kpi-label">Available Indian Channels</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-value mono" id="stat-indian-languages">24+</div>
+              <div class="kpi-label">Indian Languages with Live TV</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-value mono" id="stat-global-available">14,000+</div>
+              <div class="kpi-label">Global Available Channels</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 1: Available Indian Languages Channels -->
+      <section class="section" id="indian-languages">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Available Indian Languages Channels</h2>
+              <p class="section-sub">
+                Pick any Indian regional language bouquet — Odia, Gujarati, Hindi, Marathi, Bengali,
+                Tamil, Telugu, Malayalam, Kannada, Punjabi, or Assamese — to watch free live TV.
+              </p>
+            </div>
+            <a href="https://auradth.cv/?country=IN" class="secondary-btn">All Indian Languages</a>
+          </div>
+
+          <div class="grid-4" id="languages-grid">
+            <a class="card lang-btn" href="https://auradth.cv/?country=IN&amp;language=ori" data-lang="ori">
+              <div class="card-title">Odia · ଓଡ଼ିଆ</div>
+              <div class="card-meta"><span class="status-live">Live Channels</span><span>· Watch Odia TV</span></div>
+            </a>
+            <a class="card lang-btn" href="https://auradth.cv/?country=IN&amp;language=hin" data-lang="hin">
+              <div class="card-title">Hindi · हिन्दी</div>
+              <div class="card-meta"><span class="status-live">290+ Available</span><span>· Watch Live</span></div>
+            </a>
+            <a class="card lang-btn" href="https://auradth.cv/?country=IN&amp;language=guj" data-lang="guj">
+              <div class="card-title">Gujarati · ગુજરાતી</div>
+              <div class="card-meta"><span class="status-live">20+ Available</span><span>· Watch Live</span></div>
+            </a>
+            <a class="card lang-btn" href="https://auradth.cv/?country=IN&amp;language=mar" data-lang="mar">
+              <div class="card-title">Marathi · मराठी</div>
+              <div class="card-meta"><span class="status-live">20+ Available</span><span>· Watch Live</span></div>
+            </a>
+            <a class="card lang-btn" href="https://auradth.cv/?country=IN&amp;language=ben" data-lang="ben">
+              <div class="card-title">Bengali · বাংলা</div>
+              <div class="card-meta"><span class="status-live">45+ Available</span><span>· Watch Live</span></div>
+            </a>
+            <a class="card lang-btn" href="https://auradth.cv/?country=IN&amp;language=tam" data-lang="tam">
+              <div class="card-title">Tamil · தமிழ்</div>
+              <div class="card-meta"><span class="status-live">Live Channels</span><span>· Watch Live</span></div>
+            </a>
+            <a class="card lang-btn" href="https://auradth.cv/?country=IN&amp;language=tel" data-lang="tel">
+              <div class="card-title">Telugu · తెలుగు</div>
+              <div class="card-meta"><span class="status-live">Live Channels</span><span>· Watch Live</span></div>
+            </a>
+            <a class="card lang-btn" href="https://auradth.cv/?country=IN&amp;language=mal" data-lang="mal">
+              <div class="card-title">Malayalam · മലയാളം</div>
+              <div class="card-meta"><span class="status-live">70+ Available</span><span>· Watch Live</span></div>
+            </a>
+            <a class="card lang-btn" href="https://auradth.cv/?country=IN&amp;language=kan" data-lang="kan">
+              <div class="card-title">Kannada · ಕನ್ನಡ</div>
+              <div class="card-meta"><span class="status-live">25+ Available</span><span>· Watch Live</span></div>
+            </a>
+            <a class="card lang-btn" href="https://auradth.cv/?country=IN&amp;language=pan" data-lang="pan">
+              <div class="card-title">Punjabi · ਪੰਜਾਬੀ</div>
+              <div class="card-meta"><span class="status-live">Live Channels</span><span>· Watch Live</span></div>
+            </a>
+            <a class="card lang-btn" href="https://auradth.cv/?country=IN&amp;language=asm" data-lang="asm">
+              <div class="card-title">Assamese · অসমীয়া</div>
+              <div class="card-meta"><span class="status-live">15+ Available</span><span>· Watch Live</span></div>
+            </a>
+            <a class="card lang-btn" href="https://auradth.cv/?country=IN&amp;language=eng" data-lang="eng">
+              <div class="card-title">English (India)</div>
+              <div class="card-meta"><span class="status-live">60+ Available</span><span>· Watch Live</span></div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Available Indian Channels -->
+      <section class="section" id="india-channels">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Available Indian Channels</h2>
+              <p class="section-sub">
+                Direct live links for Odia, Hindi, Gujarati, and national Indian TV streams opening in
+                the AuraDTH browser player.
+              </p>
+            </div>
+            <a href="https://auradth.cv/?country=IN" class="secondary-btn">Open Full India Guide</a>
+          </div>
+
+          <div class="grid-3" id="india-channels-grid">
+            <a class="card" href="https://auradth.cv/india/odia/tarang-tv">
+              <div class="card-title">Tarang TV · ତରଙ୍ଗ ଭିଜନ୍</div>
+              <div class="card-meta"><span class="status-live">Available</span><span>· Odia · CH 9675</span></div>
+            </a>
+            <a class="card" href="https://auradth.cv/india/odia/odisha-tv">
+              <div class="card-title">Odisha TV · ଓଡ଼ିଶା ଟିଭି</div>
+              <div class="card-meta"><span class="status-live">Available</span><span>· Odia · News</span></div>
+            </a>
+            <a class="card" href="https://auradth.cv/india/odia/kalinga-tv">
+              <div class="card-title">Kalinga TV</div>
+              <div class="card-meta"><span class="status-live">Available</span><span>· Odia · News</span></div>
+            </a>
+            <a class="card" href="https://auradth.cv/india/odia/dd-odia">
+              <div class="card-title">DD Odia</div>
+              <div class="card-meta"><span class="status-live">Available</span><span>· Odia · General</span></div>
+            </a>
+            <a class="card" href="https://auradth.cv/india/odia/kanak-news">
+              <div class="card-title">Kanak News</div>
+              <div class="card-meta"><span class="status-live">Available</span><span>· Odia · News</span></div>
+            </a>
+            <a class="card" href="https://auradth.cv/india/odia/prameya-news7">
+              <div class="card-title">Prameya News7</div>
+              <div class="card-meta"><span class="status-live">Available</span><span>· Odia · News</span></div>
+            </a>
+            <a class="card" href="https://auradth.cv/india/hindi/abp-news">
+              <div class="card-title">ABP News</div>
+              <div class="card-meta"><span class="status-live">Available</span><span>· Hindi · News</span></div>
+            </a>
+            <a class="card" href="https://auradth.cv/india/hindi/dd-news">
+              <div class="card-title">DD News</div>
+              <div class="card-meta"><span class="status-live">Available</span><span>· Hindi · News</span></div>
+            </a>
+            <a class="card" href="https://auradth.cv/india/gujarati/tv9-gujarati">
+              <div class="card-title">TV9 Gujarati</div>
+              <div class="card-meta"><span class="status-live">Available</span><span>· Gujarati · News</span></div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Available Global Channels -->
+      <section class="section" id="global-channels">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Available Global Channels</h2>
+              <p class="section-sub">
+                Worldwide live television directories indexed from IPTV-org across 190+ countries.
+              </p>
+            </div>
+            <a href="https://auradth.cv/?country=ALL" class="secondary-btn">Explore All Countries</a>
+          </div>
+
+          <div class="grid-4" id="global-countries-grid">
+            <a class="card" href="https://auradth.cv/?country=US">
+              <div class="card-title">🇺🇸 United States</div>
+              <div class="card-meta"><span class="status-live">1,680+ Available</span><span>· Watch Live</span></div>
+            </a>
+            <a class="card" href="https://auradth.cv/?country=GB">
+              <div class="card-title">🇬🇧 United Kingdom</div>
+              <div class="card-meta"><span class="status-live">200+ Available</span><span>· Watch Live</span></div>
+            </a>
+            <a class="card" href="https://auradth.cv/?country=DE">
+              <div class="card-title">🇩🇪 Germany</div>
+              <div class="card-meta"><span class="status-live">350+ Available</span><span>· Watch Live</span></div>
+            </a>
+            <a class="card" href="https://auradth.cv/?country=FR">
+              <div class="card-title">🇫🇷 France</div>
+              <div class="card-meta"><span class="status-live">200+ Available</span><span>· Watch Live</span></div>
+            </a>
+            <a class="card" href="https://auradth.cv/?country=CA">
+              <div class="card-title">🇨🇦 Canada</div>
+              <div class="card-meta"><span class="status-live">130+ Available</span><span>· Watch Live</span></div>
+            </a>
+            <a class="card" href="https://auradth.cv/?country=AU">
+              <div class="card-title">🇦🇺 Australia</div>
+              <div class="card-meta"><span class="status-live">40+ Available</span><span>· Watch Live</span></div>
+            </a>
+            <a class="card" href="https://auradth.cv/?country=AE">
+              <div class="card-title">🇦🇪 United Arab Emirates</div>
+              <div class="card-meta"><span class="status-live">60+ Available</span><span>· Watch Live</span></div>
+            </a>
+            <a class="card" href="https://auradth.cv/?country=BD">
+              <div class="card-title">🇧🇩 Bangladesh</div>
+              <div class="card-meta"><span class="status-live">25+ Available</span><span>· Watch Live</span></div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: DTH Guide & Keyboard Remote Experience -->
+      <section class="section" id="dth-guide">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Free DTH-Style Web TV Player &amp; Channel Guide</h2>
+              <p class="section-sub">
+                Built as a fast, zero-clutter alternative to AirtelDTH, TataPlay, Dish TV, and d2h guides right in your browser.
+              </p>
+            </div>
+          </div>
+
+          <p class="guide-copy">
+            AuraDTH brings classic set-top box zapping to desktop and mobile web browsers without
+            subscriptions or sign-ins. Search channels by English or native script (such as ଓଡ଼ିଆ,
+            हिन्दी, ગુજરાતી, தமிழ், తెలుగు, বাংলা), inspect multi-stream M3U8 mirrors with green live
+            status indicators, switch between English and full Odia interface translations, and share
+            any channel link directly.
+          </p>
+
+          <div class="grid-3">
+            <div class="card">
+              <h3 class="card-title">Set-Top Box Keyboard Remote</h3>
+              <p class="card-body">
+                Use 0–9 digits to dial channel numbers like 9675 for Tarang TV, Up/Down arrows for
+                instant channel zapping, Space to play or pause, F for fullscreen, M to mute, and L
+                to jump back to your previous channel.
+              </p>
+            </div>
+            <div class="card">
+              <h3 class="card-title">Landscape Mobile &amp; Auto PiP</h3>
+              <p class="card-body">
+                Full-screen mode automatically rotates horizontally on mobile devices, lets you swipe
+                up for a smooth scrollable channel rail, and triggers Picture-in-Picture when switching
+                browser tabs.
+              </p>
+            </div>
+            <div class="card">
+              <h3 class="card-title">Clean Regional Language Filtering</h3>
+              <p class="card-body">
+                India and Odia sit at the top of the guide by default, displaying only live categories
+                and active streams available for your chosen country and language with zero adult clutter.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Editorial FAQ (No Schema Data) -->
+      <section class="section" id="faq">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">About AuraDTH &amp; Stream Directory</h2>
+              <p class="section-sub">
+                Common questions about watching free live Indian and international IPTV channels on AuraDTH.
+              </p>
+            </div>
+          </div>
+
+          <dl class="faq-list">
+            <div class="faq-item">
+              <dt>How does AuraDTH stream live TV channels for free?</dt>
+              <dd>
+                AuraDTH indexes publicly available HLS (M3U8) broadcast links from the open-source
+                IPTV-org directory and plays them directly inside your web browser using adaptive streaming.
+              </dd>
+            </div>
+            <div class="faq-item">
+              <dt>Which Indian regional TV languages are available?</dt>
+              <dd>
+                You can filter live channels in Odia, Gujarati, Hindi, Marathi, Bengali, Tamil, Telugu,
+                Malayalam, Kannada, Punjabi, Assamese, Urdu, Bhojpuri, and English across News, Entertainment,
+                Movies, Music, Sports, and Devotional categories.
+              </dd>
+            </div>
+            <div class="faq-item">
+              <dt>Why are there separate GitHub Pages and Netlify links?</dt>
+              <dd>
+                AuraDTH on GitHub Pages (auradth.github.io) serves this fast static channel directory
+                for search discovery, while AuraDTH on Netlify (auradth.cv) hosts the live
+                interactive DTH player, stream proxy, and real-time viewer presence.
+              </dd>
+            </div>
+            <div class="faq-item">
+              <dt>Can I watch Odia channels like Tarang TV, OTV, and Kalinga TV?</dt>
+              <dd>
+                Yes. Selecting India automatically surfaces live Odia channels including Tarang TV
+                (CH 9675), Odisha TV, Kalinga TV, DD Odia, Kanak News, and Prameya News7 alongside
+                every active Indian channel.
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>© <span id="footer-year">2026</span> | AuraDTH | Made In Odisha</div>
+        <div>
+          AuraDTH does not host any of the listed channels. All IPTV streams are sourced from iptv-org and are publicly available on the internet.
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const yearEl = document.getElementById('footer-year');
+        if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+        const NETLIFY = 'https://auradth.cv';
+        const API = 'https://iptv-org.github.io/api';
+
+        function slugify(s) {
+          return (
+            String(s || '')
+              .toLowerCase()
+              .normalize('NFKD')
+              .replace(/[\u0300-\u036f]/g, '')
+              .replace(/[^a-z0-9]+/g, '-')
+              .replace(/^-+|-+$/g, '') || 'channel'
+          );
+        }
+
+        function animateCount(el, target) {
+          if (!el || !Number.isFinite(target) || target <= 0) return;
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (reduced) {
+            el.textContent = target.toLocaleString('en-US');
+            return;
+          }
+          const duration = 650;
+          const start = performance.now();
+          function step(now) {
+            const p = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(target * eased).toLocaleString('en-US');
+            if (p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        }
+
+        async function hydrateLiveDirectory() {
+          try {
+            const [channelsRes, streamsRes, feedsRes, langsRes, countriesRes] = await Promise.all([
+              fetch(API + '/channels.json'),
+              fetch(API + '/streams.json'),
+              fetch(API + '/feeds.json'),
+              fetch(API + '/languages.json'),
+              fetch(API + '/countries.json'),
+            ]);
+            if (!channelsRes.ok || !streamsRes.ok) return;
+
+            const [channels, streams, feeds, langs, countries] = await Promise.all([
+              channelsRes.json(),
+              streamsRes.json(),
+              feedsRes.json(),
+              langsRes.json(),
+              countriesRes.json(),
+            ]);
+
+            const langNameMap = new Map();
+            for (const l of langs) {
+              const code = l.code === 'ory' ? 'ori' : l.code;
+              const name = code === 'ori' ? 'Odia' : l.name;
+              if (!langNameMap.has(code)) langNameMap.set(code, name);
+            }
+
+            const streamCountByChannel = new Map();
+            for (const s of streams) {
+              if (!s.channel || !s.url) continue;
+              streamCountByChannel.set(s.channel, (streamCountByChannel.get(s.channel) || 0) + 1);
+            }
+
+            const langsByChannel = new Map();
+            for (const f of feeds) {
+              if (!f.channel || !Array.isArray(f.languages)) continue;
+              let set = langsByChannel.get(f.channel);
+              if (!set) {
+                set = new Set();
+                langsByChannel.set(f.channel, set);
+              }
+              for (const rawCode of f.languages) {
+                set.add(rawCode === 'ory' ? 'ori' : rawCode);
+              }
+            }
+
+            const indiaAvailable = [];
+            const indiaLangCounts = new Map();
+            const globalByCountry = new Map();
+            let totalGlobalAvailable = 0;
+
+            for (const ch of channels) {
+              const cats = Array.isArray(ch.categories) ? ch.categories : [];
+              if (cats.some((c) => String(c).toLowerCase() === 'xxx')) continue;
+              const sCount = streamCountByChannel.get(ch.id) || 0;
+              if (sCount === 0) continue;
+
+              totalGlobalAvailable += 1;
+              globalByCountry.set(ch.country, (globalByCountry.get(ch.country) || 0) + 1);
+
+              if (ch.country === 'IN') {
+                const chLangs = Array.from(langsByChannel.get(ch.id) || []);
+                const firstLang = chLangs[0] || 'hin';
+                const langLabel = langNameMap.get(firstLang) || 'Indian';
+                indiaAvailable.push({
+                  id: ch.id,
+                  name: ch.name,
+                  nativeName: Array.isArray(ch.alt_names) && ch.alt_names[0] ? ch.alt_names[0] : '',
+                  langCode: firstLang,
+                  langLabel,
+                  category: cats[0] || 'live',
+                  streams: sCount,
+                });
+                for (const lc of chLangs) {
+                  indiaLangCounts.set(lc, (indiaLangCounts.get(lc) || 0) + 1);
+                }
+              }
+            }
+
+            animateCount(document.getElementById('stat-indian-available'), indiaAvailable.length);
+            animateCount(document.getElementById('stat-indian-languages'), indiaLangCounts.size);
+            animateCount(document.getElementById('stat-global-available'), totalGlobalAvailable);
+
+            const langEntries = Array.from(indiaLangCounts.entries())
+              .map(([code, count]) => ({
+                code,
+                count,
+                name: langNameMap.get(code) || code.toUpperCase(),
+              }))
+              .sort((a, b) => {
+                if (a.code === 'ori') return -1;
+                if (b.code === 'ori') return 1;
+                return a.name.localeCompare(b.name);
+              });
+
+            const langGrid = document.getElementById('languages-grid');
+            if (langGrid && langEntries.length > 0) {
+              langGrid.innerHTML = '';
+              for (const item of langEntries.slice(0, 16)) {
+                const a = document.createElement('a');
+                a.className = 'card lang-btn';
+                a.href = `${NETLIFY}/?country=IN&language=${encodeURIComponent(item.code)}`;
+                const title = document.createElement('div');
+                title.className = 'card-title';
+                title.textContent = item.name;
+                const meta = document.createElement('div');
+                meta.className = 'card-meta';
+                const countSpan = document.createElement('span');
+                countSpan.className = 'status-live mono';
+                countSpan.textContent = `${item.count} Available`;
+                const actionSpan = document.createElement('span');
+                actionSpan.textContent = '· Watch Live';
+                meta.append(countSpan, actionSpan);
+                a.append(title, meta);
+                langGrid.appendChild(a);
+              }
+            }
+
+            const indiaGrid = document.getElementById('india-channels-grid');
+            if (indiaGrid && indiaAvailable.length > 0) {
+              const sortedIndia = [...indiaAvailable].sort((a, b) => {
+                const aTarang = /tarang/i.test(a.name) ? 0 : 1;
+                const bTarang = /tarang/i.test(b.name) ? 0 : 1;
+                if (aTarang !== bTarang) return aTarang - bTarang;
+                if (a.langCode === 'ori' && b.langCode !== 'ori') return -1;
+                if (b.langCode === 'ori' && a.langCode !== 'ori') return 1;
+                return b.streams - a.streams || a.name.localeCompare(b.name);
+              });
+              indiaGrid.innerHTML = '';
+              for (const ch of sortedIndia.slice(0, 12)) {
+                const a = document.createElement('a');
+                a.className = 'card';
+                a.href = `${NETLIFY}/india/${slugify(ch.langLabel)}/${slugify(ch.name)}`;
+                const title = document.createElement('div');
+                title.className = 'card-title';
+                title.textContent = ch.nativeName ? `${ch.name} · ${ch.nativeName}` : ch.name;
+                const meta = document.createElement('div');
+                meta.className = 'card-meta';
+                const s1 = document.createElement('span');
+                s1.className = 'status-live';
+                s1.textContent = 'Available';
+                const s2 = document.createElement('span');
+                s2.textContent = `· ${ch.langLabel} · ${ch.streams} streams`;
+                meta.append(s1, s2);
+                a.append(title, meta);
+                indiaGrid.appendChild(a);
+              }
+            }
+
+            const countryMap = new Map(countries.map((c) => [c.code, c]));
+            const globalGrid = document.getElementById('global-countries-grid');
+            if (globalGrid) {
+              const topGlobal = Array.from(globalByCountry.entries())
+                .filter(([code]) => code && code !== 'IN')
+                .map(([code, count]) => ({
+                  code,
+                  count,
+                  meta: countryMap.get(code),
+                }))
+                .filter((x) => x.meta)
+                .sort((a, b) => b.count - a.count)
+                .slice(0, 12);
+
+              if (topGlobal.length > 0) {
+                globalGrid.innerHTML = '';
+                for (const item of topGlobal) {
+                  const a = document.createElement('a');
+                  a.className = 'card';
+                  a.href = `${NETLIFY}/?country=${encodeURIComponent(item.code)}`;
+                  const title = document.createElement('div');
+                  title.className = 'card-title';
+                  title.textContent = `${item.meta.flag || ''} ${item.meta.name}`;
+                  const meta = document.createElement('div');
+                  meta.className = 'card-meta';
+                  const s1 = document.createElement('span');
+                  s1.className = 'status-live mono';
+                  s1.textContent = `${item.count.toLocaleString('en-US')} Available`;
+                  const s2 = document.createElement('span');
+                  s2.textContent = '· Watch Live';
+                  meta.append(s1, s2);
+                  a.append(title, meta);
+                  globalGrid.appendChild(a);
+                }
+              }
+            }
+          } catch {
+            // Static SEO HTML remains complete even if offline
+          }
+        }
+
+        hydrateLiveDirectory();
+      })();
+    </script>
+  </body>
+</html>
