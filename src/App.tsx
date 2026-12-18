@@ -24,6 +24,12 @@ import {
   parseChannelRoutePath,
   stepChannelIndex,
 } from './utils/iptvData';
+import {
+  fetchApiJsonOrFallback,
+  getClientChannelsFallback,
+  getClientMetaFallback,
+  resolveChannelClientFallback,
+} from './utils/clientIptvFallback';
 
 const PAGE_SIZE = 300;
 const CANONICAL_ORIGIN = 'https://auradth.cv';
@@ -120,8 +126,15 @@ export default function App() {
     if (initialRoute.countrySlug) params.set('countrySlug', initialRoute.countrySlug);
     if (initialRoute.languageSlug) params.set('languageSlug', initialRoute.languageSlug);
 
-    fetch(`/api/iptv/resolve?${params.toString()}`)
-      .then((res) => (res.ok ? (res.json() as Promise<{ channel: ChannelRecord }>) : null))
+    fetchApiJsonOrFallback<{ channel: ChannelRecord } | null>(
+      `/api/iptv/resolve?${params.toString()}`,
+      () =>
+        resolveChannelClientFallback(
+          initialRoute.countrySlug || '',
+          initialRoute.languageSlug || '',
+          initialRoute.channelSlug || ''
+        )
+    )
       .then((data) => {
         if (!active) return;
         if (data?.channel) {
@@ -185,11 +198,9 @@ export default function App() {
       country: selectedCountry,
       language: selectedLanguage,
     });
-    fetch(`/api/iptv/meta?${params.toString()}`)
-      .then((res) => {
-        if (!res.ok) throw new Error('Failed to load IPTV metadata');
-        return res.json() as Promise<MetaResponse>;
-      })
+    fetchApiJsonOrFallback<MetaResponse>(`/api/iptv/meta?${params.toString()}`, () =>
+      getClientMetaFallback(selectedCountry, selectedLanguage)
+    )
       .then((meta) => {
         if (!active) return;
         setCountries(meta.countries);
@@ -241,11 +252,19 @@ export default function App() {
       params.set('favorites', favoriteIdsList.join(','));
     }
 
-    fetch(`/api/iptv/channels?${params.toString()}`)
-      .then((res) => {
-        if (!res.ok) throw new Error('Failed to load channels');
-        return res.json() as Promise<ChannelsResponse>;
+    fetchApiJsonOrFallback<ChannelsResponse>(`/api/iptv/channels?${params.toString()}`, () =>
+      getClientChannelsFallback({
+        country: selectedCountry,
+        language: selectedLanguage,
+        category: selectedCategory,
+        availability,
+        favoritesOnly,
+        favoriteIds: favoritesOnly ? favoriteIds : undefined,
+        searchQuery: debouncedSearch.trim(),
+        offset: 0,
+        limit: PAGE_SIZE,
       })
+    )
       .then((data) => {
         if (!active) return;
         setChannels(data.channels);
@@ -283,8 +302,20 @@ export default function App() {
       return;
     }
     let active = true;
-    fetch('/api/iptv/channels?country=IN&language=ori&availability=available&limit=50')
-      .then((res) => (res.ok ? (res.json() as Promise<ChannelsResponse>) : null))
+    fetchApiJsonOrFallback<ChannelsResponse | null>(
+      '/api/iptv/channels?country=IN&language=ori&availability=available&limit=50',
+      () =>
+        getClientChannelsFallback({
+          country: 'IN',
+          language: 'ori',
+          category: 'ALL',
+          availability: 'available',
+          favoritesOnly: false,
+          searchQuery: '',
+          offset: 0,
+          limit: 50,
+        })
+    )
       .then((data) => {
         if (!active || !data?.channels) return;
         const sorted = [...data.channels].sort((a, b) => {
@@ -358,8 +389,19 @@ export default function App() {
       params.set('favorites', favoriteIdsList.join(','));
     }
 
-    fetch(`/api/iptv/channels?${params.toString()}`)
-      .then((res) => res.json() as Promise<ChannelsResponse>)
+    fetchApiJsonOrFallback<ChannelsResponse>(`/api/iptv/channels?${params.toString()}`, () =>
+      getClientChannelsFallback({
+        country: selectedCountry,
+        language: selectedLanguage,
+        category: selectedCategory,
+        availability,
+        favoritesOnly,
+        favoriteIds: favoritesOnly ? favoriteIds : undefined,
+        searchQuery: debouncedSearch.trim(),
+        offset: nextOffset,
+        limit: PAGE_SIZE,
+      })
+    )
       .then((data) => {
         setChannels((prev) => [...prev, ...data.channels]);
         setOffset(nextOffset);
