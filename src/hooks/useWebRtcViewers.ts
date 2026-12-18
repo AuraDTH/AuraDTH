@@ -43,6 +43,8 @@ export function useWebRtcViewers(roomKey: string | null): {
     let ws: WebSocket | null = null;
     let selfId: string | null = null;
     let reconnectTimer: number | null = null;
+    let bc: BroadcastChannel | null = null;
+    const localTabs = new Set<string>(['self']);
 
     const updateOpenChannelsCount = () => {
       let open = 0;
@@ -153,6 +155,30 @@ export function useWebRtcViewers(roomKey: string | null): {
       return pc;
     };
 
+    const startBroadcastPresence = () => {
+      if (typeof BroadcastChannel === 'undefined') return;
+      const tabId = `tab_${Math.random().toString(36).slice(2, 10)}`;
+      try {
+        bc = new BroadcastChannel(`auradth_room_${roomKey}`);
+        bc.onmessage = (ev) => {
+          const d = ev.data as { type?: string; tabId?: string } | null;
+          if (!d?.tabId || d.tabId === tabId) return;
+          if (d.type === 'ping') {
+            localTabs.add(d.tabId);
+            bc?.postMessage({ type: 'pong', tabId });
+          } else if (d.type === 'pong') {
+            localTabs.add(d.tabId);
+          } else if (d.type === 'leave') {
+            localTabs.delete(d.tabId);
+          }
+          setServerCount(Math.max(1, localTabs.size));
+        };
+        bc.postMessage({ type: 'ping', tabId });
+      } catch {
+        // ignore BroadcastChannel errors
+      }
+    };
+
     const connect = () => {
       if (closed) return;
       const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
@@ -173,7 +199,6 @@ export function useWebRtcViewers(roomKey: string | null): {
               setServerCount(Math.max(1, msg.count));
             }
             const others = (msg.peers || []).filter((id) => id !== selfId);
-            // Connect to up to 12 peers via WebRTC DataChannel
             for (const remoteId of others.slice(0, 12)) {
               if (selfId && selfId < remoteId) {
                 createPeerConnection(remoteId, true);
@@ -221,18 +246,42 @@ export function useWebRtcViewers(roomKey: string | null): {
 
       ws.onclose = () => {
         cleanupAllPeers();
-        if (!closed) {
+        if (!closed && selfId) {
           reconnectTimer = window.setTimeout(connect, 4000);
         }
       };
     };
 
-    connect();
+    // Only attempt WebSocket signaling when the backend advertises ws: true
+    fetch('/api/health', { headers: { Accept: 'application/json' } })
+      .then((res) => {
+        const ct = (res.headers.get('content-type') || '').toLowerCase();
+        if (!res.ok || !ct.includes('application/json')) return null;
+        return res.json() as Promise<{ ws?: boolean }>;
+      })
+      .then((health) => {
+        if (closed) return;
+        if (health?.ws) {
+          connect();
+        } else {
+          startBroadcastPresence();
+        }
+      })
+      .catch(() => {
+        if (!closed) startBroadcastPresence();
+      });
 
     return () => {
       closed = true;
       if (reconnectTimer) window.clearTimeout(reconnectTimer);
       cleanupAllPeers();
+      if (bc) {
+        try {
+          bc.close();
+        } catch {
+          // ignore
+        }
+      }
       if (ws) {
         try {
           ws.close();
