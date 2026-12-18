@@ -1,7 +1,7 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { getDirectory, resolveChannelFromDirectory } from '../../src/server/iptvStore';
-import { getQueryParams, sendJson } from '../../src/server/vercelHttp';
-import { slugify } from '../../src/utils/iptvData';
+import { getDirectory, resolveChannelFromDirectory } from '../_lib/iptvStore.js';
+import { getQueryParams, sendJson } from '../_lib/vercelHttp.js';
+import { slugify } from '../../src/utils/iptvData.js';
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   try {

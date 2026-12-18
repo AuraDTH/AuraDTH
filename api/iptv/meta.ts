@@ -1,10 +1,10 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { getDirectory } from '../../src/server/iptvStore';
-import { getQueryParams, sendJson } from '../../src/server/vercelHttp';
+import { getDirectory } from '../_lib/iptvStore.js';
+import { getQueryParams, sendJson } from '../_lib/vercelHttp.js';
 import {
   getAvailableCategoriesForFilter,
   getAvailableLanguagesForCountry,
-} from '../../src/utils/iptvData';
+} from '../../src/utils/iptvData.js';
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   try {

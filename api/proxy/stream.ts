@@ -1,8 +1,8 @@
 import type { IncomingMessage, ServerResponse } from 'http';
 import { Readable } from 'stream';
-import { isSafeExternalUrl } from '../../src/server/iptvStore';
-import { getQueryParams, sendJson } from '../../src/server/vercelHttp';
-import { rewriteM3u8Playlist } from '../../src/utils/iptvData';
+import { isSafeExternalUrl } from '../_lib/iptvStore.js';
+import { getQueryParams, sendJson } from '../_lib/vercelHttp.js';
+import { rewriteM3u8Playlist } from '../../src/utils/iptvData.js';
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   const qs = getQueryParams(req);

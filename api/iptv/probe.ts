@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { isSafeExternalUrl } from '../../src/server/iptvStore';
-import { getQueryParams, sendJson } from '../../src/server/vercelHttp';
+import { isSafeExternalUrl } from '../_lib/iptvStore.js';
+import { getQueryParams, sendJson } from '../_lib/vercelHttp.js';
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   const qs = getQueryParams(req);

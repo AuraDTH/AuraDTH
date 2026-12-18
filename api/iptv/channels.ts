@@ -1,8 +1,8 @@
 import type { IncomingMessage, ServerResponse } from 'http';
 import type { AvailabilityFilter } from '../../src/types/iptv';
-import { getDirectory } from '../../src/server/iptvStore';
-import { getQueryParams, sendJson } from '../../src/server/vercelHttp';
-import { filterChannels } from '../../src/utils/iptvData';
+import { getDirectory } from '../_lib/iptvStore.js';
+import { getQueryParams, sendJson } from '../_lib/vercelHttp.js';
+import { filterChannels } from '../../src/utils/iptvData.js';
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   try {
