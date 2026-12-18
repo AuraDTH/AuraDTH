@@ -245,3 +245,31 @@ test('rewrites relative, root-relative, and tag URI M3U8 paths for CORS proxy', 
     )
   );
 });
+
+test('fetchApiJsonOrFallback recovers from 404 or HTML SPA fallback responses', async () => {
+  const { fetchApiJsonOrFallback } = await import('./clientIptvFallback');
+  const origFetch = globalThis.fetch;
+  try {
+    globalThis.fetch = async () =>
+      new Response('<!doctype html><html></html>', {
+        status: 200,
+        headers: { 'content-type': 'text/html' },
+      });
+    const htmlFallback = await fetchApiJsonOrFallback('/api/iptv/channels', async () => ({
+      ok: true,
+    }));
+    assert.deepEqual(htmlFallback, { ok: true });
+
+    globalThis.fetch = async () =>
+      new Response('Not found', {
+        status: 404,
+        headers: { 'content-type': 'application/json' },
+      });
+    const statusFallback = await fetchApiJsonOrFallback('/api/iptv/meta', async () => ({
+      recovered: 42,
+    }));
+    assert.deepEqual(statusFallback, { recovered: 42 });
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
