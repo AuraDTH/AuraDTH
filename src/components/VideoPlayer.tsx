@@ -482,9 +482,18 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
       const params = new URLSearchParams({ url });
       if (ref) params.set('ref', ref);
       if (ua) params.set('ua', ua);
-      const res = await fetch(`/api/iptv/probe?${params.toString()}`);
-      const data = (await res.json()) as { ok: boolean };
-      onUpdateStreamHealth(url, data.ok ? 'live' : 'offline');
+      const res = await fetch(`/api/iptv/probe?${params.toString()}`, {
+        headers: { Accept: 'application/json' },
+      });
+      const ct = (res.headers.get('content-type') || '').toLowerCase();
+      if (res.ok && ct.includes('application/json')) {
+        const data = (await res.json()) as { ok: boolean };
+        onUpdateStreamHealth(url, data.ok ? 'live' : 'offline');
+        return;
+      }
+      // Static hosting fallback probe
+      const directRes = await fetch(url, { method: 'GET', mode: 'cors' });
+      onUpdateStreamHealth(url, directRes.ok ? 'live' : 'offline');
     } catch {
       onUpdateStreamHealth(url, 'offline');
     }
